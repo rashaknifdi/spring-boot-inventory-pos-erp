@@ -1,12 +1,13 @@
 package com.sullam.erp.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public record DashboardSummaryResponse(
-        BigDecimal dailySales,
-        BigDecimal netProfit,
-        BigDecimal inventoryValue,
-        long lowStockAlerts,
-        long dailyInvoiceCount
+        BigDecimal totalRevenue,
+        BigDecimal totalProfit,
+        long lowStockCount,
+        List<ProductResponse> lowStockProducts,
+        List<InvoiceResponse> recentInvoices
 ) {
 }

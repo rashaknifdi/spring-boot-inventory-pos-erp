@@ -7,11 +7,23 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
 
     Optional<Invoice> findByInvoiceNumber(String invoiceNumber);
+
+    List<Invoice> findTop10ByOrderByCreatedAtDesc();
+
+    @Query("select coalesce(sum(i.totalAmount), 0) from Invoice i")
+    BigDecimal sumTotalRevenue();
+
+    @Query("""
+            select coalesce(sum(ii.subtotal - (ii.quantity * ii.product.costPrice)), 0)
+            from InvoiceItem ii
+            """)
+    BigDecimal sumTotalProfit();
 
     @Query("""
             select coalesce(sum(i.totalAmount), 0)

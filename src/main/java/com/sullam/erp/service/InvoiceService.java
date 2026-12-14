@@ -5,6 +5,8 @@ import com.sullam.erp.dto.InvoiceResponse;
 import com.sullam.erp.entity.Invoice;
 import com.sullam.erp.entity.InvoiceItem;
 import com.sullam.erp.entity.Party;
+import com.sullam.erp.entity.PartyType;
+import com.sullam.erp.entity.PaymentMethod;
 import com.sullam.erp.entity.Product;
 import com.sullam.erp.exception.InsufficientStockException;
 import com.sullam.erp.exception.ResourceNotFoundException;
@@ -14,7 +16,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.Year;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -33,7 +37,7 @@ public class InvoiceService {
     }
 
     @Transactional
-    public InvoiceResponse create(InvoiceRequest request) {
+    public InvoiceResponse createInvoice(InvoiceRequest request) {
         Party party = request.partyId() == null ? null : partyService.findParty(request.partyId());
         Invoice invoice = new Invoice(
                 nextInvoiceNumber(),
@@ -42,15 +46,27 @@ public class InvoiceService {
                 party
         );
 
-        BigDecimal total = BigDecimal.ZERO;
+        Map<Long, Integer> requestedQuantities = new HashMap<>();
         for (var itemRequest : request.items()) {
-            Product product = productService.findProduct(itemRequest.productId());
-            if (product.getStockQuantity() < itemRequest.quantity()) {
+            requestedQuantities.merge(
+                    itemRequest.productId(),
+                    itemRequest.quantity(),
+                    Integer::sum
+            );
+        }
+
+        for (var entry : requestedQuantities.entrySet()) {
+            Product product = productService.findProduct(entry.getKey());
+            if (product.getStockQuantity() < entry.getValue()) {
                 throw new InsufficientStockException(
                         "الكمية غير متوفرة للمنتج: " + product.getName()
                 );
             }
+        }
 
+        BigDecimal total = BigDecimal.ZERO;
+        for (var itemRequest : request.items()) {
+            Product product = productService.findProduct(itemRequest.productId());
             InvoiceItem item = new InvoiceItem(product, itemRequest.quantity(), product.getPrice());
             invoice.addItem(item);
             total = total.add(item.getSubtotal());
@@ -58,6 +74,11 @@ public class InvoiceService {
         }
 
         invoice.setTotalAmount(total);
+        if (request.paymentMethod() == PaymentMethod.CREDIT
+                && party != null
+                && party.getType() == PartyType.CUSTOMER) {
+            party.setBalance(party.getBalance().add(total));
+        }
         return InvoiceResponse.from(invoiceRepository.save(invoice));
     }
 

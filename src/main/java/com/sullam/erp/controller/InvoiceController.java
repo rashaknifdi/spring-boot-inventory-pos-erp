@@ -38,6 +38,6 @@ public class InvoiceController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public InvoiceResponse create(@Valid @RequestBody InvoiceRequest request) {
-        return invoiceService.create(request);
+        return invoiceService.createInvoice(request);
     }
 }
