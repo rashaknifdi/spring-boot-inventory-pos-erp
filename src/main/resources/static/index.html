@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>نظام سُلَم — إدارة المخزون والمبيعات</title>
+  <script>
+    window.lucide={
+      createIcons(){
+        const icons={
+          'layout-dashboard':'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+          'package':'<path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="m3 8 9 5 9-5v8l-9 5-9-5Z"/><path d="M12 13v8"/>',
+          'shopping-cart':'<circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/><path d="M3 4h2l2.4 11h11l2-8H6"/>',
+          'users':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+          'bar-chart-3':'<path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16V5"/>',
+          'menu':'<path d="M4 6h16M4 12h16M4 18h16"/>',
+          'bell':'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
+          'search':'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+          'plus':'<path d="M12 5v14M5 12h14"/>',
+          'circle-dollar-sign':'<circle cx="12" cy="12" r="9"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8M12 6v12"/>',
+          'trending-up':'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+          'boxes':'<path d="m12 2 5 3-5 3-5-3 5-3Z"/><path d="m5 9 5 3-5 3-5-3 5-3ZM19 9l5 3-5 3-5-3 5-3Z"/><path d="m12 16 5 3-5 3-5-3 5-3Z"/>',
+          'triangle-alert':'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h16.9a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+          'printer':'<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>',
+          'save':'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+          'user-plus':'<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+          'building-2':'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18M2 22h20M10 6h4M10 10h4M10 14h4M10 18h4"/>',
+          'store':'<path d="M3 9 5 3h14l2 6M5 13v8h14v-8M9 21v-6h6v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>',
+          'truck':'<path d="M10 17h4V5H2v12h3M14 9h4l4 4v4h-3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/>',
+          'download':'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',
+          'x':'<path d="M18 6 6 18M6 6l12 12"/>',
+          'trash-2':'<path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v6M14 11v6"/>',
+          'circle-check':'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'
+        };
+        document.querySelectorAll('i[data-lucide]').forEach(el=>{
+          const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+          svg.setAttribute('viewBox','0 0 24 24');
+          svg.setAttribute('fill','none');
+          svg.setAttribute('stroke','currentColor');
+          svg.setAttribute('stroke-width','2');
+          svg.setAttribute('stroke-linecap','round');
+          svg.setAttribute('stroke-linejoin','round');
+          svg.setAttribute('aria-hidden','true');
+          svg.style.width='19px';
+          svg.style.height='19px';
+          svg.innerHTML=icons[el.dataset.lucide]||icons['circle-check'];
+          el.replaceWith(svg);
+        });
+      }
+    };
+  </script>
+  <style>
+    :root{--navy:#172554;--slate:#1e293b;--blue:#2563eb;--emerald:#059669;--amber:#d97706;--red:#dc2626;--canvas:#f5f7fb;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--white:#fff;--shadow:0 8px 24px rgba(15,23,42,.055)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--text);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(37,99,235,.22);outline-offset:2px}.app{min-height:100vh;width:100%;display:grid;grid-template-columns:248px minmax(0,1fr)}.sidebar{position:fixed;inset:0 0 0 auto;width:248px;background:linear-gradient(180deg,#172554,#1e293b);color:#fff;padding:22px 16px;z-index:40;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 26px}.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#14b8a6,#2563eb);display:grid;place-items:center;font-weight:700;font-size:19px;box-shadow:0 8px 20px rgba(37,99,235,.35)}.brand-name{font-weight:700;font-size:18px}.brand-sub{font-size:11px;color:#94a3b8;margin-top:1px}.nav-label{font-size:11px;color:#64748b;padding:0 12px;margin:14px 0 7px}.nav-item{width:100%;border:0;background:transparent;color:#cbd5e1;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;margin:3px 0;text-align:right}.nav-item i{width:19px}.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}.nav-item.active{background:rgba(37,99,235,.22);color:#fff;box-shadow:inset 3px 0 #60a5fa}.sidebar-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding-top:15px}.profile{display:flex;align-items:center;gap:10px;padding:8px}.avatar{width:36px;height:36px;border-radius:50%;background:#334155;display:grid;place-items:center;font-weight:600}.profile small{color:#94a3b8}.main{grid-column:2;width:100%;max-width:none;min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:30}.top-left,.top-right{display:flex;align-items:center;gap:10px}.menu-btn{display:none;border:0;background:#f1f5f9;border-radius:9px;padding:8px}.status{display:flex;align-items:center;gap:7px;color:#475569;font-size:12px}.dot{width:8px;height:8px;background:#10b981;border-radius:50%;box-shadow:0 0 0 3px #d1fae5}.icon-btn{border:1px solid var(--line);background:#fff;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#475569;position:relative}.badge{position:absolute;top:-5px;left:-5px;background:var(--red);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center}.page{padding:26px 28px 40px}.view{display:none}.view.active{display:block;animation:fade .22s ease}.page-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.page-head h1{margin:0;font-size:25px}.page-head p{margin:5px 0 0;color:var(--muted)}.btn{border:0;border-radius:9px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}.btn-primary{color:#fff;background:linear-gradient(135deg,#2563eb,#0f766e);box-shadow:0 5px 14px rgba(37,99,235,.2)}.btn-secondary{background:#fff;border:1px solid var(--line);color:#334155}.btn-danger{background:#fee2e2;color:#b91c1c}.btn-sm{padding:7px 10px;font-size:12px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:18px}.kpi{background:#fff;border:1px solid #edf0f5;border-radius:13px;padding:18px;box-shadow:var(--shadow);display:flex;justify-content:space-between}.kpi-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center}.kpi-value{font-size:24px;font-weight:700;margin:4px 0}.kpi-label{color:var(--muted);font-size:12px}.kpi-trend{font-size:11px;color:var(--emerald)}.grid-2{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-bottom:18px}.card{background:#fff;border:1px solid #edf0f5;border-radius:13px;box-shadow:var(--shadow)}.card-head{padding:17px 18px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1f5f9}.card-head h3{margin:0;font-size:15px}.card-body{padding:18px}.chart-wrap{height:250px}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-label{font-family:"IBM Plex Sans Arabic",Tahoma;font-size:11px;fill:#64748b}.chart-grid{stroke:#e2e8f0}.chart-line{fill:none;stroke:#2563eb;stroke-width:3}.chart-area{fill:url(#areaGrad)}.chart-expense{fill:none;stroke:#f59e0b;stroke-width:2.5;stroke-dasharray:5 5}.chart-dot{fill:#fff;stroke:#2563eb;stroke-width:3}.table-wrap{overflow-x:auto}.data-table{width:100%;border-collapse:collapse;white-space:nowrap}.data-table th{text-align:right;color:#64748b;font-size:11px;font-weight:600;padding:11px 14px;background:#f8fafc}.data-table td{padding:12px 14px;border-top:1px solid #f1f5f9}.data-table tr:hover td{background:#f8fafc}.status-pill{display:inline-flex;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:600}.status-good{background:#d1fae5;color:#047857}.status-low{background:#fef3c7;color:#b45309}.status-out{background:#fee2e2;color:#b91c1c}.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:15px}.search{position:relative;flex:1}.search i{position:absolute;right:12px;top:12px;color:#94a3b8}.search input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 38px 10px 12px;background:#fff}.filter{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;color:#334155}.pos-layout{display:grid;grid-template-columns:1fr 390px;gap:18px}.pos-products{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pos-product{border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px;text-align:right;transition:.18s}.pos-product:hover{border-color:#93c5fd;transform:translateY(-2px)}.pos-product strong{display:block;margin:6px 0}.pos-product small{color:var(--muted)}.pos-product .price{color:var(--blue);font-weight:700}.pos-side{padding:18px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff}.cart-item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:11px 0;border-bottom:1px solid #f1f5f9}.qty{display:flex;align-items:center;gap:7px}.qty button{border:1px solid var(--line);background:#fff;width:27px;height:27px;border-radius:7px}.totals{padding-top:12px}.total-row{display:flex;justify-content:space-between;padding:5px 0;color:#475569}.grand{border-top:1px solid var(--line);margin-top:7px;padding-top:12px;font-size:18px;font-weight:700;color:var(--text)}.empty{padding:28px;text-align:center;color:var(--muted)}.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:100;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(15,23,42,.25);animation:pop .18s ease}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.modal-head h3{margin:0}.modal-body{padding:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-foot{padding:14px 20px;background:#f8fafc;border-radius:0 0 14px 14px;display:flex;justify-content:flex-end;gap:8px}.error{color:var(--red);font-size:11px;margin-top:4px}.toast{position:fixed;bottom:24px;left:24px;background:#0f172a;color:#fff;padding:12px 16px;border-radius:10px;z-index:150;display:flex;align-items:center;gap:8px;transform:translateY(100px);opacity:0;transition:.25s}.toast.show{transform:none;opacity:1}.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.report-card{padding:18px}.report-card h4{margin:8px 0}.report-card p{color:var(--muted);margin:0}.mini-bars{display:flex;align-items:end;gap:4px;height:70px;margin-top:14px}.mini-bars i{flex:1;background:#bfdbfe;border-radius:3px 3px 0 0}.mobile-overlay{display:none}
+    @keyframes fade{from{opacity:0;transform:translateY(5px)}}@keyframes pop{from{transform:scale(.97);opacity:0}}
+    @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid-2,.pos-layout{grid-template-columns:1fr}.pos-products{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:760px){.app{display:block}.sidebar{transform:translateX(100%);transition:.25s}.sidebar.open{transform:none}.mobile-overlay.open{display:block;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:35}.main{margin-right:0}.topbar{padding:0 16px}.menu-btn{display:grid}.page{padding:20px 16px}.page-head{align-items:start;gap:12px}.page-head h1{font-size:21px}.kpis{grid-template-columns:1fr 1fr}.pos-products{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr}.top-left .status{display:none}.page-head .btn{padding:9px}}
+    @media(max-width:480px){.kpis{grid-template-columns:1fr}.pos-products{grid-template-columns:1fr}.page-head{flex-direction:column}.page-head .btn{width:100%}.topbar{height:62px}.toolbar{flex-direction:column}.toolbar>*{width:100%}}
+    @media print{.sidebar,.topbar,.page-head,.toolbar,.pos-products,.pos-side .field,.pos-side .btn,.toast{display:none!important}.main{margin:0}.page{padding:0}.pos-layout{display:block}.pos-side{box-shadow:none;border:0}.card{border:0}.print-only{display:block!important}}
+    .pos-product .price{display:block;font-size:1.15rem;line-height:1.4;font-weight:700}
+    .pos-product .stock{display:block;margin-top:6px;color:var(--muted)}
+    .notification-wrap{position:relative}
+    .notification-popover{display:none;position:absolute;top:46px;left:0;width:340px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(15,23,42,.16);z-index:80;overflow:hidden}
+    .notification-popover.open{display:block}
+    .notification-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f1f5f9}
+    .notification-item{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid #f1f5f9}
+    .notification-dot{width:8px;height:8px;border-radius:50%;background:#dc2626;margin-top:6px;flex:none}
+    .notification-item strong{display:block;font-size:13px;margin-bottom:3px}
+    .notification-item small{color:var(--muted)}
+    .mark-read{width:100%;border:0;border-top:1px solid #f1f5f9;background:#f8fafc;color:#2563eb;padding:11px;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">س</div><div><div class="brand-name">نظام سُلَم</div><div class="brand-sub">إدارة الأعمال بوضوح</div></div></div>
+      <div class="nav-label">القائمة الرئيسية</div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i>لوحة التحكم</button>
+        <button class="nav-item" data-view="inventory"><i data-lucide="package"></i>المخزون</button>
+        <button class="nav-item" data-view="pos"><i data-lucide="shopping-cart"></i>نقطة البيع</button>
+        <button class="nav-item" data-view="customers"><i data-lucide="users"></i>العملاء والموردون</button>
+        <button class="nav-item" data-view="reports"><i data-lucide="bar-chart-3"></i>التقارير</button>
+      </nav>
+      <div class="sidebar-foot"><div class="profile"><div class="avatar">م</div><div><strong>محمد الأحمدي</strong><br><small>مدير النظام</small></div></div></div>
+    </aside>
+    <div class="mobile-overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-right"><button class="menu-btn" id="menuBtn" aria-label="فتح القائمة"><i data-lucide="menu"></i></button><div class="status"><span class="dot"></span><span id="liveTime">متصل الآن</span></div></div>
+        <div class="top-left"><div class="notification-wrap"><button class="icon-btn" id="notificationBell" aria-label="الإشعارات" aria-expanded="false"><i data-lucide="bell"></i><span class="badge" id="notificationBadge">3</span></button><div class="notification-popover" id="notificationPopover" role="dialog" aria-label="تنبيهات المخزون"><div class="notification-head"><strong>تنبيهات المخزون</strong><span style="color:#64748b;font-size:11px">3 إشعارات</span></div><div class="notification-item"><span class="notification-dot"></span><div><strong>سماعة لاسلكية برو</strong><small>الكمية المتوفرة: 4 قطع</small></div></div><div class="notification-item"><span class="notification-dot"></span><div><strong>سامسونج جلاكسي S24</strong><small>المنتج نافد من المخزون</small></div></div><div class="notification-item"><span class="notification-dot"></span><div><strong>ماك بوك Air M2</strong><small>الكمية المتوفرة: 3 قطع</small></div></div><button class="mark-read" id="markNotificationsRead">تحديد الكل كمقروء</button></div></div><button class="icon-btn" aria-label="بحث"><i data-lucide="search"></i></button></div>
+      </header>
+      <div class="page">
+        <section class="view active" id="dashboard">
+          <div class="page-head"><div><h1>لوحة التحكم</h1><p>نظرة عامة على أداء نشاطك اليوم</p></div><button class="btn btn-primary" data-go="pos"><i data-lucide="plus"></i>فاتورة جديدة</button></div>
+          <div class="kpis">
+            <div class="kpi"><div><div class="kpi-label">مبيعات اليوم</div><div class="kpi-value">18,450 <small>ر.س</small></div><div class="kpi-trend">↑ 12.5% عن أمس</div></div><div class="kpi-icon" style="background:#dbeafe;color:#2563eb"><i data-lucide="circle-dollar-sign"></i></div></div>
+            <div class="kpi"><div><div class="kpi-label">صافي الربح</div><div class="kpi-value">5,680 <small>ر.س</small></div><div class="kpi-trend">↑ 8.2% هذا الشهر</div></div><div class="kpi-icon" style="background:#d1fae5;color:#059669"><i data-lucide="trending-up"></i></div></div>
+            <div class="kpi"><div><div class="kpi-label">قيمة المخزون</div><div class="kpi-value">284,900 <small>ر.س</small></div><div class="kpi-trend" style="color:#64748b">1,248 قطعة متاحة</div></div><div class="kpi-icon" style="background:#ede9fe;color:#7c3aed"><i data-lucide="boxes"></i></div></div>
+            <div class="kpi"><div><div class="kpi-label">تنبيهات المخزون</div><div class="kpi-value" id="lowCount">7</div><div class="kpi-trend" style="color:#d97706">3 منتجات نفدت</div></div><div class="kpi-icon" style="background:#fef3c7;color:#d97706"><i data-lucide="triangle-alert"></i></div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card"><div class="card-head"><h3>المبيعات والمصاريف الشهرية</h3><span style="color:#64748b;font-size:12px">آخر 6 أشهر</span></div><div class="card-body chart-wrap">
+              <svg viewBox="0 0 700 230" role="img" aria-label="رسم بياني للمبيعات والمصاريف">
+                <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity=".18"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+                <g><line x1="45" y1="20" x2="680" y2="20" class="chart-grid"/><line x1="45" y1="70" x2="680" y2="70" class="chart-grid"/><line x1="45" y1="120" x2="680" y2="120" class="chart-grid"/><line x1="45" y1="170" x2="680" y2="170" class="chart-grid"/></g>
+                <path class="chart-area" d="M45 148 C95 130 120 115 160 122 S240 95 275 102 S350 65 390 76 S465 45 510 59 S590 28 680 38 L680 195 L45 195 Z"/>
+                <path class="chart-line" d="M45 148 C95 130 120 115 160 122 S240 95 275 102 S350 65 390 76 S465 45 510 59 S590 28 680 38"/>
+                <path class="chart-expense" d="M45 170 C110 158 130 165 160 150 S240 145 275 132 S350 140 390 118 S470 126 510 105 S600 112 680 92"/>
+                <g><circle cx="45" cy="148" r="5" class="chart-dot"/><circle cx="160" cy="122" r="5" class="chart-dot"/><circle cx="275" cy="102" r="5" class="chart-dot"/><circle cx="390" cy="76" r="5" class="chart-dot"/><circle cx="510" cy="59" r="5" class="chart-dot"/><circle cx="680" cy="38" r="5" class="chart-dot"/></g>
+                <g class="chart-label"><text x="40" y="218">يناير</text><text x="145" y="218">فبراير</text><text x="260" y="218">مارس</text><text x="375" y="218">إبريل</text><text x="495" y="218">مايو</text><text x="665" y="218">يونيو</text></g>
+              </svg>
+            </div></div>
+            <div class="card"><div class="card-head"><h3>تنبيهات المخزون</h3><button class="btn btn-sm btn-secondary" data-go="inventory">عرض الكل</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>المنتج</th><th>المتوفر</th><th>الحالة</th></tr></thead><tbody id="lowStockRows"></tbody></table></div></div>
+          </div>
+          <div class="card"><div class="card-head"><h3>أحدث الفواتير</h3><button class="btn btn-sm btn-secondary" data-go="pos">إنشاء فاتورة</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>رقم الفاتورة</th><th>العميل</th><th>التاريخ</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody id="recentInvoices"></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="inventory">
+          <div class="page-head"><div><h1>المخزون</h1><p>إدارة المنتجات والكميات والأسعار</p></div><button class="btn btn-primary" id="openAdd"><i data-lucide="plus"></i>إضافة منتج</button></div>
+          <div class="toolbar"><div class="search"><i data-lucide="search"></i><input id="productSearch" placeholder="ابحث بالاسم أو رمز المنتج..."></div><select class="filter" id="categoryFilter"><option value="">كل الفئات</option><option>هواتف</option><option>حاسوب</option><option>ملحقات</option><option>شبكات</option></select></div>
+          <div class="card"><div class="table-wrap"><table class="data-table"><thead><tr><th>رمز المنتج</th><th>اسم المنتج</th><th>الفئة</th><th>سعر الشراء</th><th>سعر البيع</th><th>المتوفر</th><th>الحالة</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="pos">
+          <div class="page-head"><div><h1>نقطة البيع</h1><p>إنشاء فاتورة وتحديث المخزون تلقائيًا</p></div></div>
+          <div class="pos-layout">
+            <div><div class="toolbar"><div class="search"><i data-lucide="search"></i><input id="posSearch" placeholder="ابحث عن منتج..."></div></div><div class="pos-products" id="posProducts"></div></div>
+            <div class="card pos-side">
+              <h3 style="margin-top:0">تفاصيل الفاتورة</h3>
+              <div class="field"><label>العميل</label><select id="customerSelect"><option>عميل نقدي</option><option>شركة الأفق للتجارة</option><option>مؤسسة النور</option><option>محمد خالد</option></select></div>
+              <div id="cartItems"></div>
+              <div class="totals"><div class="total-row"><span>المجموع الفرعي</span><b id="subtotal">0 ر.س</b></div><div class="total-row"><span>ضريبة القيمة المضافة 15%</span><b id="vat">0 ر.س</b></div><div class="total-row grand"><span>الإجمالي</span><b id="grandTotal">0 ر.س</b></div></div>
+              <div style="display:flex;gap:8px;margin-top:16px"><button class="btn btn-primary" style="flex:1" id="saveInvoice"><i data-lucide="save"></i>حفظ الفاتورة</button><button class="btn btn-secondary" id="printInvoice"><i data-lucide="printer"></i>طباعة</button></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="customers">
+          <div class="page-head"><div><h1>العملاء والموردون</h1><p>قاعدة العلاقات التجارية وحسابات المعاملات</p></div><button class="btn btn-primary" id="openParty"><i data-lucide="user-plus"></i>إضافة طرف</button></div>
+          <div class="report-grid" id="partyCards"></div>
+          <div class="card" style="margin-top:18px"><div class="card-head"><h3>سجل الأطراف</h3></div><div class="table-wrap"><table class="data-table"><thead><tr><th>الاسم</th><th>النوع</th><th>الهاتف</th><th>الرصيد</th><th>آخر تعامل</th></tr></thead><tbody id="partyRows"></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="reports">
+          <div class="page-head"><div><h1>التقارير</h1><p>قراءة واضحة لأداء المبيعات والمخزون</p></div><button class="btn btn-secondary" id="exportReport"><i data-lucide="download"></i>تصدير التقرير</button></div>
+          <div class="report-grid">
+            <div class="card report-card"><h4>تقرير المبيعات</h4><p>نمو شهري 14.2%</p><div class="mini-bars"><i style="height:30%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:65%"></i><i style="height:72%"></i><i style="height:94%"></i></div></div>
+            <div class="card report-card"><h4>تقرير الربحية</h4><p>هامش صافي 31%</p><div class="mini-bars"><i style="height:55%;background:#a7f3d0"></i><i style="height:62%;background:#a7f3d0"></i><i style="height:50%;background:#a7f3d0"></i><i style="height:72%;background:#a7f3d0"></i><i style="height:84%;background:#a7f3d0"></i><i style="height:91%;background:#a7f3d0"></i></div></div>
+            <div class="card report-card"><h4>تقرير المخزون</h4><p>دوران المخزون 4.8 مرة</p><div class="mini-bars"><i style="height:80%;background:#fde68a"></i><i style="height:70%;background:#fde68a"></i><i style="height:62%;background:#fde68a"></i><i style="height:58%;background:#fde68a"></i><i style="height:52%;background:#fde68a"></i><i style="height:45%;background:#fde68a"></i></div></div>
+          </div>
+          <div class="card" style="margin-top:18px"><div class="card-head"><h3>ملخص الأداء الشهري</h3></div><div class="table-wrap"><table class="data-table"><thead><tr><th>الشهر</th><th>المبيعات</th><th>التكلفة</th><th>الربح</th><th>النسبة</th></tr></thead><tbody><tr><td>يونيو</td><td>148,200 ر.س</td><td>102,100 ر.س</td><td>46,100 ر.س</td><td><span class="status-pill status-good">31%</span></td></tr><tr><td>مايو</td><td>136,800 ر.س</td><td>96,400 ر.س</td><td>40,400 ر.س</td><td><span class="status-pill status-good">29%</span></td></tr><tr><td>إبريل</td><td>129,600 ر.س</td><td>91,200 ر.س</td><td>38,400 ر.س</td><td><span class="status-pill status-good">30%</span></td></tr></tbody></table></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><div class="modal-head"><h3 id="modalTitle">إضافة منتج جديد</h3><button class="icon-btn" id="closeModal" aria-label="إغلاق"><i data-lucide="x"></i></button></div><form id="productForm" novalidate>
+      <div class="modal-body"><div class="form-grid">
+        <div class="field"><label>اسم المنتج *</label><input name="name" required><div class="error"></div></div>
+        <div class="field"><label>رمز المنتج *</label><input name="sku" required><div class="error"></div></div>
+        <div class="field"><label>الفئة *</label><select name="category" required><option value="">اختر الفئة</option><option>هواتف</option><option>حاسوب</option><option>ملحقات</option><option>شبكات</option></select><div class="error"></div></div>
+        <div class="field"><label>الكمية *</label><input name="qty" type="number" min="0" required><div class="error"></div></div>
+        <div class="field"><label>سعر الشراء *</label><input name="purchase" type="number" min="0" step=".01" required><div class="error"></div></div>
+        <div class="field"><label>سعر البيع *</label><input name="sale" type="number" min="0" step=".01" required><div class="error"></div></div>
+      </div></div><div class="modal-foot"><button type="button" class="btn btn-secondary" id="cancelModal">إلغاء</button><button type="submit" class="btn btn-primary">حفظ المنتج</button></div>
+    </form></div>
+  </div>
+  <div class="modal-backdrop" id="partyModal" role="dialog" aria-modal="true" aria-labelledby="partyModalTitle">
+    <div class="modal"><div class="modal-head"><h3 id="partyModalTitle">إضافة طرف جديد</h3><button class="icon-btn" id="closePartyModal" aria-label="إغلاق"><i data-lucide="x"></i></button></div><form id="partyForm" novalidate>
+      <div class="modal-body"><div class="form-grid">
+        <div class="field"><label>الاسم *</label><input name="name" required><div class="error"></div></div>
+        <div class="field"><label>النوع *</label><select name="type" required><option value="">اختر النوع</option><option value="عميل">عميل</option><option value="مورد">مورد</option></select><div class="error"></div></div>
+        <div class="field"><label>رقم الجوال *</label><input name="phone" type="tel" required><div class="error"></div></div>
+        <div class="field"><label>الرصيد الافتتاحي *</label><input name="balance" type="number" min="0" step=".01" required><div class="error"></div></div>
+      </div></div><div class="modal-foot"><button type="button" class="btn btn-secondary" id="cancelPartyModal">إلغاء</button><button type="submit" class="btn btn-primary">حفظ الطرف</button></div>
+    </form></div>
+  </div>
+  <div class="toast" id="toast"><i data-lucide="circle-check"></i><span></span></div>
+
+  <script>
+    const products=[
+      {sku:'PH-1001',name:'آيفون 15 برو',category:'هواتف',purchase:3900,sale:4650,qty:18},
+      {sku:'LP-2040',name:'لابتوب ديل Inspiron',category:'حاسوب',purchase:2800,sale:3400,qty:8},
+      {sku:'AC-3012',name:'سماعة لاسلكية برو',category:'ملحقات',purchase:190,sale:289,qty:4},
+      {sku:'NT-5015',name:'راوتر واي فاي 6',category:'شبكات',purchase:320,sale:480,qty:12},
+      {sku:'PH-1008',name:'سامسونج جلاكسي S24',category:'هواتف',purchase:2700,sale:3299,qty:0},
+      {sku:'AC-3020',name:'لوحة مفاتيح ميكانيكية',category:'ملحقات',purchase:240,sale:350,qty:22},
+      {sku:'LP-2055',name:'ماك بوك Air M2',category:'حاسوب',purchase:4100,sale:4899,qty:3},
+      {sku:'NT-5020',name:'سويتش شبكة 16 منفذ',category:'شبكات',purchase:450,sale:620,qty:6}
+    ];
+    let invoices=[
+      {id:'INV-1048',customer:'شركة الأفق للتجارة',date:'12 يونيو 2026',total:'4,650 ر.س',status:'مدفوعة'},
+      {id:'INV-1047',customer:'عميل نقدي',date:'12 يونيو 2026',total:'1,155 ر.س',status:'مدفوعة'},
+      {id:'INV-1046',customer:'مؤسسة النور',date:'11 يونيو 2026',total:'8,450 ر.س',status:'معلقة'}
+    ];
+    let parties=[
+      {name:'شركة الأفق للتجارة',type:'عميل',phone:'050 234 8812',balance:12450,lastTransaction:'10 يونيو 2026'},
+      {name:'مؤسسة النور',type:'عميل',phone:'055 778 1023',balance:4800,lastTransaction:'8 يونيو 2026'},
+      {name:'المتحدون للمستلزمات',type:'مورد',phone:'053 129 4201',balance:18200,lastTransaction:'5 يونيو 2026'}
+    ];
+    let cart=[];
+    const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+    const money=n=>Number(n).toLocaleString('ar-SA',{maximumFractionDigits:2})+' ر.س';
+    const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function statusFor(q){return q===0?['نفد','status-out']:q<=5?['منخفض','status-low']:['متوفر','status-good']}
+    function renderInventory(){
+      const q=$('#productSearch').value.trim(),cat=$('#categoryFilter').value;
+      const rows=products.filter(p=>(p.name.includes(q)||p.sku.includes(q))&&(!cat||p.category===cat));
+      $('#inventoryRows').innerHTML=rows.length?rows.map(p=>{let [t,c]=statusFor(p.qty);return `<tr><td>${p.sku}</td><td><strong>${p.name}</strong></td><td>${p.category}</td><td>${money(p.purchase)}</td><td>${money(p.sale)}</td><td>${p.qty}</td><td><span class="status-pill ${c}">${t}</span></td></tr>`}).join(''):'<tr><td colspan="7" class="empty">لا توجد منتجات مطابقة</td></tr>';
+    }
+    function renderLow(){let low=products.filter(p=>p.qty<=5).slice(0,4);$('#lowStockRows').innerHTML=low.map(p=>{let [t,c]=statusFor(p.qty);return `<tr><td>${p.name}</td><td>${p.qty}</td><td><span class="status-pill ${c}">${t}</span></td></tr>`}).join('');$('#lowCount').textContent=products.filter(p=>p.qty<=5).length;}
+    function renderInvoices(){$('#recentInvoices').innerHTML=invoices.slice(0,5).map(i=>`<tr><td>${i.id}</td><td>${i.customer}</td><td>${i.date}</td><td>${i.total}</td><td><span class="status-pill ${i.status==='مدفوعة'?'status-good':'status-low'}">${i.status}</span></td></tr>`).join('')}
+    function renderParties(){
+      $('#partyCards').innerHTML=parties.map(p=>{
+        const icon=p.type==='مورد'?'truck':'building-2',color=p.type==='مورد'?'#d97706':'#2563eb';
+        return `<div class="card report-card"><i data-lucide="${icon}" style="color:${color}"></i><h4>${escapeHtml(p.name)}</h4><p>${escapeHtml(p.type)} — رصيد ${money(p.balance)}</p></div>`;
+      }).join('');
+      $('#partyRows').innerHTML=parties.map(p=>`<tr><td>${escapeHtml(p.name)}</td><td>${escapeHtml(p.type)}</td><td>${escapeHtml(p.phone)}</td><td>${money(p.balance)}</td><td>${escapeHtml(p.lastTransaction)}</td></tr>`).join('');
+      lucide.createIcons();
+    }
+    function renderPos(){
+      const q=$('#posSearch').value.trim();$('#posProducts').innerHTML=products.filter(p=>p.name.includes(q)||p.sku.includes(q)).map(p=>`<button class="pos-product" data-sku="${p.sku}" ${p.qty===0?'disabled':''}><small>${p.sku} · ${p.category}</small><strong>${p.name}</strong><span class="price">${money(p.sale)}</span><span class="stock">متوفر: ${p.qty}</span></button>`).join('');
+    }
+    function renderCart(){
+      $('#cartItems').innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><div><strong>${x.name}</strong><br><small>${money(x.sale)} × ${x.qty}</small></div><div class="qty"><button data-action="minus" data-sku="${x.sku}" aria-label="إنقاص">−</button><b>${x.qty}</b><button data-action="plus" data-sku="${x.sku}" aria-label="زيادة">+</button><button data-action="remove" data-sku="${x.sku}" aria-label="حذف" style="color:#dc2626"><i data-lucide="trash-2" style="width:14px"></i></button></div></div>`).join(''):'<div class="empty">أضف منتجات إلى الفاتورة</div>';
+      let sub=cart.reduce((s,x)=>s+x.qty*x.sale,0),vat=sub*.15;$('#subtotal').textContent=money(sub);$('#vat').textContent=money(vat);$('#grandTotal').textContent=money(sub+vat);lucide.createIcons();
+    }
+    function toast(msg){let t=$('#toast');t.querySelector('span').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+    function navigate(view){$$('.view').forEach(v=>v.classList.toggle('active',v.id===view));$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===view));$('#sidebar').classList.remove('open');$('#overlay').classList.remove('open');window.scrollTo(0,0)}
+    $$('.nav-item').forEach(n=>n.addEventListener('click',()=>navigate(n.dataset.view)));
+    $$('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
+    $('#menuBtn').onclick=()=>{$('#sidebar').classList.add('open');$('#overlay').classList.add('open')};$('#overlay').onclick=()=>{$('#sidebar').classList.remove('open');$('#overlay').classList.remove('open')};
+    $('#productSearch').oninput=renderInventory;$('#categoryFilter').onchange=renderInventory;
+    $('#posSearch').oninput=renderPos;
+    $('#posProducts').onclick=e=>{let b=e.target.closest('[data-sku]');if(!b)return;let p=products.find(x=>x.sku===b.dataset.sku),c=cart.find(x=>x.sku===p.sku);if(c){if(c.qty<p.qty)c.qty++;else toast('لا توجد كمية إضافية متاحة')}else cart.push({...p,qty:1});renderCart()};
+    $('#cartItems').onclick=e=>{let b=e.target.closest('[data-action]');if(!b)return;let c=cart.find(x=>x.sku===b.dataset.sku),p=products.find(x=>x.sku===b.dataset.sku);if(b.dataset.action==='plus'){if(c.qty<p.qty)c.qty++;else toast('الكمية المطلوبة تتجاوز المخزون')}if(b.dataset.action==='minus'){c.qty--;if(c.qty<=0)cart=cart.filter(x=>x.sku!==c.sku)}if(b.dataset.action==='remove')cart=cart.filter(x=>x.sku!==c.sku);renderCart()};
+    $('#openAdd').onclick=()=>{$('#productModal').classList.add('open');$('#productForm').querySelector('input').focus()};
+    function closeModal(){ $('#productModal').classList.remove('open');$('#productForm').reset();$$('.error').forEach(e=>e.textContent='')}
+    $('#closeModal').onclick=closeModal;$('#cancelModal').onclick=closeModal;$('#productModal').onclick=e=>{if(e.target.id==='productModal')closeModal()};
+    $('#productForm').onsubmit=e=>{e.preventDefault();let valid=true;$$('#productForm [required]').forEach(inp=>{let err=inp.parentElement.querySelector('.error');if(!inp.value||inp.value===''){err.textContent='هذا الحقل مطلوب';valid=false}else err.textContent=''});if(!valid)return;let f=new FormData(e.target),p={sku:f.get('sku'),name:f.get('name'),category:f.get('category'),qty:+f.get('qty'),purchase:+f.get('purchase'),sale:+f.get('sale')};if(products.some(x=>x.sku===p.sku)){e.target.sku.parentElement.querySelector('.error').textContent='رمز المنتج مستخدم مسبقًا';return}products.push(p);renderInventory();renderLow();renderPos();closeModal();toast('تمت إضافة المنتج بنجاح')};
+    function closePartyModal(){ $('#partyModal').classList.remove('open');$('#partyForm').reset();$$('#partyForm .error').forEach(e=>e.textContent='') }
+    $('#openParty').onclick=()=>{$('#partyModal').classList.add('open');$('#partyForm').querySelector('input').focus()};
+    $('#closePartyModal').onclick=closePartyModal;
+    $('#cancelPartyModal').onclick=closePartyModal;
+    $('#partyModal').onclick=e=>{if(e.target.id==='partyModal')closePartyModal()};
+    $('#partyForm').onsubmit=e=>{
+      e.preventDefault();
+      let valid=true;
+      $$('#partyForm [required]').forEach(inp=>{
+        const err=inp.parentElement.querySelector('.error');
+        if(!inp.value||inp.value===''){err.textContent='هذا الحقل مطلوب';valid=false}else err.textContent='';
+      });
+      if(!valid)return;
+      const form=new FormData(e.target);
+      parties.unshift({name:form.get('name'),type:form.get('type'),phone:form.get('phone'),balance:+form.get('balance'),lastTransaction:'اليوم'});
+      renderParties();
+      closePartyModal();
+      toast('تمت إضافة الطرف بنجاح');
+    };
+    $('#saveInvoice').onclick=()=>{if(!cart.length){toast('أضف منتجًا قبل حفظ الفاتورة');return}let sub=cart.reduce((s,x)=>s+x.qty*x.sale,0),id='INV-'+(1049+invoices.length);cart.forEach(c=>{let p=products.find(x=>x.sku===c.sku);p.qty-=c.qty});invoices.unshift({id,customer:$('#customerSelect').value,date:'12 يونيو 2026',total:money(sub*1.15),status:'مدفوعة'});cart=[];renderCart();renderInventory();renderLow();renderInvoices();renderPos();toast('تم حفظ الفاتورة وتحديث المخزون')};
+    $('#printInvoice').onclick=()=>window.print();
+    $('#notificationBell').onclick=e=>{
+      e.stopPropagation();
+      const popover=$('#notificationPopover');
+      const open=popover.classList.toggle('open');
+      $('#notificationBell').setAttribute('aria-expanded',open);
+    };
+    $('#markNotificationsRead').onclick=e=>{
+      e.stopPropagation();
+      $('#notificationBadge').style.display='none';
+      $('#notificationPopover').classList.remove('open');
+      $('#notificationBell').setAttribute('aria-expanded','false');
+    };
+    document.addEventListener('click',e=>{
+      if(!e.target.closest('.notification-wrap')){
+        $('#notificationPopover').classList.remove('open');
+        $('#notificationBell').setAttribute('aria-expanded','false');
+      }
+    });
+    $('#exportReport').onclick=()=>{
+      const rows=[
+        ['الشهر','المبيعات','التكلفة','الربح','النسبة'],
+        ['يونيو','148,200 ر.س','102,100 ر.س','46,100 ر.س','31%'],
+        ['مايو','136,800 ر.س','96,400 ر.س','40,400 ر.س','29%'],
+        ['إبريل','129,600 ر.س','91,200 ر.س','38,400 ر.س','30%']
+      ];
+      const csv='\uFEFF'+rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='تقرير-الأداء-الشهري.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      toast('تم تصدير التقرير بنجاح');
+    };
+    setInterval(()=>{let d=new Date();$('#liveTime').textContent='متصل الآن · '+d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})},60000);
+    renderInventory();renderLow();renderInvoices();renderPos();renderParties();renderCart();lucide.createIcons();
+  </script>
+</body>
+</html>
