@@ -94,6 +94,13 @@ public class InvoiceService {
         return InvoiceResponse.from(invoice);
     }
 
+    @Transactional
+    public void delete(Long id) {
+        Invoice invoice = invoiceRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("الفاتورة غير موجودة: " + id));
+        invoiceRepository.delete(invoice);
+    }
+
     private String nextInvoiceNumber() {
         String invoiceNumber;
         do {

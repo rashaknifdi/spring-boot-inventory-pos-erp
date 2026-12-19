@@ -31,6 +31,22 @@ public class PartyService {
         return PartyResponse.from(partyRepository.save(party));
     }
 
+    @Transactional
+    public PartyResponse update(Long id, PartyRequest request) {
+        Party party = findParty(id);
+        party.setName(request.name());
+        party.setType(request.type());
+        party.setPhone(request.phone());
+        party.setBalance(request.balance() == null ? BigDecimal.ZERO : request.balance());
+        return PartyResponse.from(partyRepository.save(party));
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        Party party = findParty(id);
+        partyRepository.delete(party);
+    }
+
     @Transactional(readOnly = true)
     public List<PartyResponse> findAll() {
         return partyRepository.findAll().stream().map(PartyResponse::from).toList();

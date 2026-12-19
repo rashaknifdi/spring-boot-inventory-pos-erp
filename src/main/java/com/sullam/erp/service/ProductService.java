@@ -38,6 +38,30 @@ public class ProductService {
         return ProductResponse.from(productRepository.save(product));
     }
 
+    @Transactional
+    public ProductResponse update(Long id, ProductRequest request) {
+        Product product = findProduct(id);
+        if (!product.getSku().equals(request.sku())
+                && productRepository.existsBySku(request.sku())) {
+            throw new DuplicateResourceException("رمز المنتج مستخدم مسبقًا: " + request.sku());
+        }
+
+        product.setName(request.name());
+        product.setSku(request.sku());
+        product.setCategory(request.category());
+        product.setPrice(request.price());
+        product.setCostPrice(request.costPrice());
+        product.setStockQuantity(request.stockQuantity());
+        product.setMinStockAlert(request.minStockAlert());
+        return ProductResponse.from(productRepository.save(product));
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        Product product = findProduct(id);
+        productRepository.delete(product);
+    }
+
     @Transactional(readOnly = true)
     public List<ProductResponse> findAll() {
         return productRepository.findAll().stream().map(ProductResponse::from).toList();

@@ -45,6 +45,14 @@ public class DashboardService {
     }
 
     @Transactional(readOnly = true)
+    public List<ProductResponse> getLowStockAlerts() {
+        return productRepository.findLowStockProducts()
+                .stream()
+                .map(ProductResponse::from)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public byte[] exportCsvReport() {
         DashboardSummaryResponse summary = getSummary();
         StringBuilder csv = new StringBuilder("\uFEFF");

@@ -1,16 +1,16 @@
 package com.sullam.erp.controller;
 
 import com.sullam.erp.dto.DashboardSummaryResponse;
+import com.sullam.erp.dto.ProductResponse;
 import com.sullam.erp.service.DashboardService;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("/api/dashboard")
+@RequestMapping("/api/v1/dashboard")
 public class DashboardController {
 
     private final DashboardService dashboardService;
@@ -20,16 +20,14 @@ public class DashboardController {
     }
 
     @GetMapping("/summary")
+    @org.springframework.web.bind.annotation.CrossOrigin
     public DashboardSummaryResponse getSummary() {
         return dashboardService.getSummary();
     }
 
-    @GetMapping("/report.csv")
-    public ResponseEntity<byte[]> exportCsvReport() {
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=\"sullam-report.csv\"")
-                .contentType(new MediaType("text", "csv", java.nio.charset.StandardCharsets.UTF_8))
-                .body(dashboardService.exportCsvReport());
+    @GetMapping("/alerts")
+    @org.springframework.web.bind.annotation.CrossOrigin
+    public List<ProductResponse> getLowStockAlerts() {
+        return dashboardService.getLowStockAlerts();
     }
 }
